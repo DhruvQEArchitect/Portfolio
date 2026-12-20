@@ -1,0 +1,15 @@
+name: Trigger PR Review Agent
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  call-agent:
+    uses: DhruvQEArchitect/AI_Agents/.github/workflows/run-agent.yml@main
+    with:
+      pr_number: ${{ github.event.pull_request.number }}
+      target_repo: ${{ github.repository }}
+    secrets:
+      AGENT_TOKEN: ${{ secrets.AGENT_TOKEN }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
