@@ -1,4 +1,4 @@
-name: Trigger PR Review Agent #this file will trigger pr review agent
+name: Trigger PR Review Agent
 
 on:
   pull_request:
